@@ -1164,7 +1164,7 @@ struct DeliveryTests {
         // 4. Fail-fast check on closed 127.0.0.1 port (must not wait full 30s)
         let closedServer = try await LoopbackSMTPServer.start(mode: .plainNonUTF8)
         let closedPort = Int(closedServer.port)
-        closedServer.stop()
+        await closedServer.stopAndWait()
 
         let failFastTransport = NetworkSMTPTransport()
         let start = Date()
@@ -1577,6 +1577,23 @@ private final class LoopbackSMTPServer: @unchecked Sendable {
         }
         for c in conns { c.cancel() }
         listener.cancel()
+    }
+
+    func stopAndWait() async {
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let gate = FlagBox()
+            listener.stateUpdateHandler = { state in
+                if case .cancelled = state, !gate.value {
+                    gate.setTrue()
+                    continuation.resume()
+                }
+            }
+            stop()
+            if case .cancelled = listener.state, !gate.value {
+                gate.setTrue()
+                continuation.resume()
+            }
+        }
     }
 
     private final class ConnectionSession: @unchecked Sendable {
