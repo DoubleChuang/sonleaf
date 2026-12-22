@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_TW</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.olk.sonleaf.cli</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>meeting-recorder-cli</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Meeting Recorder CLI needs microphone access when capturing external microphone audio (外面的聲音).</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Meeting Recorder CLI needs Screen and System Audio Recording access when capturing internal computer audio (電腦裡面的聲音).</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Meeting Speech Transcriber CLI uses Apple Speech Recognition to transcribe recorded meeting audio.</string>
+</dict>
+</plist>

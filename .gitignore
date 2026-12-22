@@ -1,0 +1,31 @@
+# macOS & OS artifacts
+.DS_Store
+._*
+*.swp
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.xcconfig
+*.xcarchive
+
+# Swift / Xcode build outputs
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.app/
+*.appex/
+*.dmg
+*.ipa
+*.dSYM/
+*.dSYM
+bin/
+dist/
+output/

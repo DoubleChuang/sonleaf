@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_TW</string>
+	<key>CFBundleDisplayName</key>
+	<string>Sonleaf 聲箋</string>
+	<key>CFBundleExecutable</key>
+	<string>MeetingRecorderMac</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.olk.sonleaf.mac</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Sonleaf</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.2.1</string>
+	<key>CFBundleVersion</key>
+	<string>6</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sonleaf 需要存取麥克風，以錄製外部麥克風音訊與雙軌會議錄音。</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Sonleaf 需要存取螢幕與系統音訊錄製權限，以擷取 Microsoft Teams、Zoom、瀏覽器會議、騰訊會議等各類電腦內部音訊，以及在您主動開啟錄屏時錄製對方展示畫面以產出會議 Brief。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Sonleaf 需要存取語音辨識功能，以便在本機將會議錄音轉為文字逐字稿。</string>
+	<key>SonleafPublicBuild</key>
+	<true/>
+</dict>
+</plist>

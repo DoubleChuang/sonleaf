@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Sonleaf 聲箋";
+"NSMicrophoneUsageDescription" = "Sonleaf 需要使用麥克風錄製會議現場聲音。";
+"NSSpeechRecognitionUsageDescription" = "Sonleaf 使用 Apple 語音辨識將錄音轉為逐字稿。";

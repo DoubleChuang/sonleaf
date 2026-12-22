@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Sonleaf";
+"CFBundleName" = "Sonleaf";
+"NSMicrophoneUsageDescription" = "Sonleaf uses the microphone to record sound in the meeting room.";
+"NSSpeechRecognitionUsageDescription" = "Sonleaf uses Apple Speech to transcribe your recordings.";
+"NSScreenCaptureUsageDescription" = "Sonleaf needs this permission to record Mac audio. The screen is captured only when you turn on screen recording.";
