@@ -1,0 +1,87 @@
+name: Sonleaf iOS Build
+
+on:
+  push:
+    branches: [ main, ci/ios-build ]
+  workflow_dispatch:
+
+jobs:
+  ios-build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcodebuild -showsdks | sed -n '1,40p'
+
+      - name: Build universal iPhone + iPad app (Simulator, unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project SonleafApple/MeetingRecorderIOS.xcodeproj \
+            -scheme MeetingRecorderIOS \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd-sim" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Archive app for device (unsigned, watch app embedded)
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project SonleafApple/MeetingRecorderIOS.xcodeproj \
+            -scheme MeetingRecorderIOS \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Sonleaf.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned .ipa
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/Sonleaf.xcarchive/Products/Applications/MeetingRecorderIOS.app"
+          ls -la "$APP" | head -n 30
+          ls -la "$APP/PlugIns" 2>/dev/null || true
+          ls -d "$APP"/Watch/* 2>/dev/null || true
+          plutil -p "$APP/Info.plist" | grep -E 'CFBundleIdentifier|MinimumOSVersion|UIDeviceFamily' || true
+          rm -rf "$RUNNER_TEMP/ipa" && mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/Sonleaf-unsigned.ipa" Payload)
+          ls -lh "$RUNNER_TEMP/Sonleaf-unsigned.ipa"
+
+      - name: Package Simulator .app
+        run: |
+          set -euo pipefail
+          SIM_APP="$(find "$RUNNER_TEMP/dd-sim/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' | head -n1)"
+          echo "Simulator app: $SIM_APP"
+          (cd "$(dirname "$SIM_APP")" && zip -qry "$RUNNER_TEMP/Sonleaf-simulator-app.zip" "$(basename "$SIM_APP")")
+          ls -lh "$RUNNER_TEMP/Sonleaf-simulator-app.zip"
+
+      - name: Upload unsigned device .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonleaf-unsigned-ipa
+          path: ${{ runner.temp }}/Sonleaf-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Upload simulator .app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonleaf-simulator-app
+          path: ${{ runner.temp }}/Sonleaf-simulator-app.zip
+          if-no-files-found: error
+
+      - name: Upload archive for local re-signing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonleaf-xcarchive
+          path: ${{ runner.temp }}/Sonleaf.xcarchive
+          if-no-files-found: error
