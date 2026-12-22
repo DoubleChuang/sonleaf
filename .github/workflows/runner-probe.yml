@@ -1,6 +1,7 @@
 name: Runner probe
 
 on:
+  push:
   workflow_dispatch:
 
 jobs:
